@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+:root {
+  --ivory: #F7F5EF;
+  --forest: #183B32;
+  --forest-deep: #122D26;
+  --charcoal: #181A18;
+  --gold: #AD9060;
+  --sand: #DED6C8;
+  --white: #FFFFFF;
+  --muted: #73756F;
+  --error: #8C3B32;
+}
+
+@theme inline {
+  --color-ivory: var(--ivory);
+  --color-forest: var(--forest);
+  --color-forest-deep: var(--forest-deep);
+  --color-charcoal: var(--charcoal);
+  --color-gold: var(--gold);
+  --color-sand: var(--sand);
+  --color-muted: var(--muted);
+  --color-error: var(--error);
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-manrope), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--ivory);
+  color: var(--charcoal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--ivory);
+  color: var(--charcoal);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img:not(.hero-image) {
+  border-radius: 8px;
+}
+
+::selection {
+  background-color: var(--forest);
+  color: var(--ivory);
+}
+
+/* Architectural hairline underline hover for navigation and text links */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-link:hover::after,
+.editorial-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Accessible focus outlines */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Fluid editorial display scale */
+.text-editorial-hero {
+  font-family: var(--font-serif);
+  font-size: clamp(2.25rem, 4.4vw, 4.125rem);
+  line-height: 1.08;
+  letter-spacing: 0.04em;
+}
+
+.text-editorial-h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 3.2vw, 3rem);
+  line-height: 1.14;
+  letter-spacing: 0.03em;
+}
+
+.text-editorial-h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.45rem, 2.2vw, 2.15rem);
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+}
+
+.text-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
